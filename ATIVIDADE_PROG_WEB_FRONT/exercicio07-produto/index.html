@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercício 7 – Página de Produto</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fffdf7;
+      --accent: #2a7a4b;
+      --accent-light: #e8f5ee;
+      --text: #1a2e1f;
+      --muted: #6b7c6f;
+      --border: #dde8df;
+      --tag-bg: #f0f7f2;
+    }
+
+    body {
+      font-family: 'Instrument Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Topo estreito */
+    .topbar {
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      padding: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -1px;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-icons { display: flex; gap: 1rem; font-size: 1.1rem; cursor: pointer; }
+
+    /* Layout produto */
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    /* Galeria */
+    .product-gallery { position: sticky; top: 2rem; }
+
+    .main-photo {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--accent-light);
+      margin-bottom: 1rem;
+      aspect-ratio: 1/1;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .main-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .main-photo:hover img { transform: scale(1.04); }
+
+    .thumb-row {
+      display: flex;
+      gap: 0.7rem;
+    }
+
+    .thumb {
+      flex: 1;
+      aspect-ratio: 1/1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .thumb:first-child { border-color: var(--accent); }
+    .thumb:hover { border-color: var(--accent); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Info */
+    .product-info { padding-top: 0.5rem; }
+
+    .breadcrumb {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .breadcrumb span { color: var(--accent); font-weight: 500; }
+
+    .product-title {
+      font-family: 'Fraunces', serif;
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+
+    .rating-row { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.5rem; }
+    .stars { color: #f4b942; font-size: 0.95rem; }
+    .rating-text { font-size: 0.82rem; color: var(--muted); }
+    .in-stock { font-size: 0.78rem; font-weight: 600; color: var(--accent); background: var(--tag-bg); padding: 0.2rem 0.6rem; border-radius: 20px; margin-left: auto; }
+
+    .product-desc {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1.8rem;
+    }
+
+    /* Tags */
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+    }
+
+    /* Seletor de variação */
+    .option-group { margin-bottom: 1.5rem; }
+    .option-label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 0.6rem; display: block; }
+
+    .size-options { display: flex; gap: 0.5rem; }
+    .size-btn {
+      width: 44px; height: 44px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .size-btn:hover, .size-btn.active { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+
+    .color-options { display: flex; gap: 0.6rem; }
+    .color-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .color-dot.active, .color-dot:hover { border-color: var(--accent); }
+
+    /* Preço e compra */
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .price-new {
+      font-family: 'Fraunces', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -1px;
+    }
+
+    .price-old { font-size: 1rem; color: var(--muted); text-decoration: line-through; }
+    .price-save { font-size: 0.82rem; font-weight: 700; color: #fff; background: var(--accent); padding: 0.25rem 0.65rem; border-radius: 6px; }
+
+    .qty-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .qty-ctrl button {
+      width: 40px; height: 42px;
+      background: #fff;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+
+    .qty-ctrl button:hover { background: var(--tag-bg); }
+    .qty-ctrl input {
+      width: 44px; height: 42px;
+      border: none;
+      border-left: 1.5px solid var(--border);
+      border-right: 1.5px solid var(--border);
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: 'Instrument Sans', sans-serif;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    .btn-cart {
+      flex: 1;
+      padding: 0.9rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-cart:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-wish {
+      width: 48px; height: 48px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .btn-wish:hover { border-color: var(--accent); }
+
+    /* Frete */
+    .shipping-info {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1rem;
+      background: var(--tag-bg);
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .product-layout { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1.5rem; }
+      .product-gallery { position: static; }
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">🌿 Frete grátis para compras acima de R$ 200 — Entrega em todo o Brasil</div>
+
+  <nav>
+    <div class="nav-logo">Folha&Co</div>
+    <ul class="nav-links">
+      <li><a href="#">Plantas</a></li>
+      <li><a href="#">Vasos</a></li>
+      <li><a href="#">Kits</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+    <div class="nav-icons">
+      <span title="Buscar">🔍</span>
+      <span title="Favoritos">♡</span>
+      <span title="Carrinho">🛒</span>
+    </div>
+  </nav>
+
+  <div class="product-layout">
+
+    <!-- Galeria -->
+    <div class="product-gallery">
+      <div class="main-photo">
+        <img src="https://picsum.photos/seed/plant1/600/600" alt="Monstera Deliciosa" />
+      </div>
+      <div class="thumb-row">
+        <div class="thumb"><img src="https://picsum.photos/seed/plant1/200/200" alt="" /></div>
+        <div class="thumb"><img src="https://picsum.photos/seed/plant2/200/200" alt="" /></div>
+        <div class="thumb"><img src="https://picsum.photos/seed/plant3/200/200" alt="" /></div>
+        <div class="thumb"><img src="https://picsum.photos/seed/plant4/200/200" alt="" /></div>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="product-info">
+      <div class="breadcrumb">Início → Plantas → <span>Monstera</span></div>
+
+      <h1 class="product-title">Monstera<br>Deliciosa</h1>
+
+      <div class="rating-row">
+        <span class="stars">★★★★★</span>
+        <span class="rating-text">4.8 · 342 avaliações</span>
+        <span class="in-stock">✓ Em estoque</span>
+      </div>
+
+      <p class="product-desc">
+        A Monstera Deliciosa, conhecida como "costela-de-adão", é uma das plantas tropicais mais
+        elegantes para ambientes internos. Suas folhas perfuradas únicas criam um charme botânico
+        irresistível. Ideal para sala, escritório ou varanda.
+      </p>
+
+      <div class="tags">
+        <span class="tag">🌿 Planta Tropical</span>
+        <span class="tag">🏠 Interior</span>
+        <span class="tag">💧 Rega Fácil</span>
+        <span class="tag">☀️ Meia Sombra</span>
+      </div>
+
+      <div class="option-group">
+        <span class="option-label">Tamanho do vaso</span>
+        <div class="size-options">
+          <button class="size-btn active">P</button>
+          <button class="size-btn">M</button>
+          <button class="size-btn">G</button>
+          <button class="size-btn">GG</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <span class="option-label">Cor do vaso</span>
+        <div class="color-options">
+          <div class="color-dot active" style="background:#c8b8a2"></div>
+          <div class="color-dot" style="background:#2a7a4b"></div>
+          <div class="color-dot" style="background:#3a3a3a"></div>
+          <div class="color-dot" style="background:#fff; border: 1.5px solid #ddd"></div>
+        </div>
+      </div>
+
+      <div class="price-row">
+        <span class="price-new">R$ 89,90</span>
+        <span class="price-old">R$ 129,00</span>
+        <span class="price-save">−30%</span>
+      </div>
+
+      <div class="qty-row">
+        <div class="qty-ctrl">
+          <button onclick="let v=document.getElementById('qty'); if(v.value>1) v.value--">−</button>
+          <input type="number" id="qty" value="1" min="1" max="99" />
+          <button onclick="document.getElementById('qty').value++">+</button>
+        </div>
+        <button class="btn-cart">🛒 Adicionar ao Carrinho</button>
+        <button class="btn-wish">♡</button>
+      </div>
+
+      <div class="shipping-info">
+        🚚 Frete grátis para Vitória, ES · Entrega em 3–5 dias úteis
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

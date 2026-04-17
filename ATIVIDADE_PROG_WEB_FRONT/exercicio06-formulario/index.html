@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercício 6 – Formulário de Contato</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a12;
+      --surface: #12121e;
+      --surface2: #1a1a2e;
+      --accent: #00e5c3;
+      --accent2: #7b5ea7;
+      --text: #e8e8f0;
+      --muted: #666680;
+      --border: #2a2a40;
+      --input-bg: #0e0e1c;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 680px;
+      width: 100%;
+    }
+
+    .top-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .top-label::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .top-label span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 0.7rem;
+      letter-spacing: -1px;
+    }
+
+    .intro {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 3rem;
+      line-height: 1.6;
+    }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    input, select, textarea {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    input::placeholder, textarea::placeholder { color: #3a3a58; }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,229,195,0.1);
+    }
+
+    select option { background: var(--surface2); }
+
+    textarea {
+      resize: vertical;
+      min-height: 130px;
+      line-height: 1.6;
+    }
+
+    /* Checkbox personalizado */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px; height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+      margin-top: 2px;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+    }
+
+    .check-row label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+      font-weight: 400;
+      letter-spacing: 0;
+      cursor: pointer;
+    }
+
+    .check-row label a { color: var(--accent); text-decoration: none; }
+
+    /* Botão */
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn-send {
+      background: var(--accent);
+      color: #0a0a12;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.9rem 2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s, transform 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-send:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn-send:active { transform: translateY(0); }
+
+    .send-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Redes sociais */
+    .social-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .social-btn {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .social-btn:hover { border-color: var(--accent); background: var(--surface2); }
+
+    @media (max-width: 560px) {
+      .row-2 { grid-template-columns: 1fr; }
+      form { padding: 1.5rem; }
+      h1 { font-size: 2rem; }
+      .btn-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="top-label"><span>Fale Conosco</span></div>
+    <h1>Envie uma<br>mensagem</h1>
+    <p class="intro">Preencha o formulário abaixo. Respondemos em até 24h úteis.</p>
+
+    <form>
+      <div class="row-2">
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" placeholder="João Silva" required />
+        </div>
+        <div class="field">
+          <label for="email">Endereço de e-mail</label>
+          <input type="email" id="email" placeholder="joao@email.com" required />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="tel">Telefone / WhatsApp</label>
+          <input type="tel" id="tel" placeholder="(27) 99999-0000" />
+        </div>
+        <div class="field">
+          <label for="assunto">Assunto</label>
+          <select id="assunto">
+            <option value="" disabled selected>Selecione...</option>
+            <option>Orçamento de projeto</option>
+            <option>Suporte técnico</option>
+            <option>Parceria comercial</option>
+            <option>Dúvida geral</option>
+            <option>Outro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="msg">Mensagem</label>
+        <textarea id="msg" placeholder="Descreva como podemos ajudar..."></textarea>
+      </div>
+
+      <div class="check-row">
+        <input type="checkbox" id="lgpd" />
+        <label for="lgpd">Concordo com a <a href="#">Política de Privacidade</a> e autorizo o uso dos meus dados para retorno de contato conforme a LGPD.</label>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn-send">Enviar mensagem ↗</button>
+        <p class="send-note">Resposta em até<br>24 horas úteis</p>
+      </div>
+    </form>
+
+    <div class="social-row">
+      <a href="#" class="social-btn" title="Instagram">📷</a>
+      <a href="#" class="social-btn" title="LinkedIn">💼</a>
+      <a href="#" class="social-btn" title="WhatsApp">💬</a>
+      <a href="#" class="social-btn" title="E-mail">✉️</a>
+    </div>
+
+  </div>
+</body>
+</html>

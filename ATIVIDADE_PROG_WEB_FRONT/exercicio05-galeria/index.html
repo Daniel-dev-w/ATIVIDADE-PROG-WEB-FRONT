@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercício 5 – Galeria de Fotos</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f9f4ef;
+      --accent: #d4622a;
+      --dark: #1e1410;
+      --text: #2c1a0e;
+      --muted: #9e8878;
+      --card: #fff;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 4rem 2rem;
+    }
+
+    header {
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--dark);
+      padding-bottom: 1.5rem;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+
+    header h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    /* Filtros */
+    .filters {
+      max-width: 1100px;
+      margin: 0 auto 2.5rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 1.1rem;
+      border: 1.5px solid var(--dark);
+      border-radius: 30px;
+      background: transparent;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      color: var(--text);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    /* Masonry-like grid */
+    .gallery {
+      max-width: 1100px;
+      margin: 0 auto;
+      columns: 3;
+      column-gap: 1.2rem;
+    }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1.2rem;
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #ddd;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    /* Tag de categoria */
+    .cat-tag {
+      position: absolute;
+      top: 0.8rem; left: 0.8rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .gallery-item:hover .cat-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(30,20,16,0.9), transparent);
+      padding: 2.5rem 1rem 0.9rem;
+      color: #fff;
+      transform: translateY(100%);
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover .caption { transform: translateY(0); }
+
+    .caption strong { display: block; font-size: 0.9rem; font-weight: 600; }
+    .caption span { font-size: 0.75rem; opacity: 0.75; }
+
+    @media (max-width: 800px) { .gallery { columns: 2; } }
+    @media (max-width: 480px) { .gallery { columns: 1; } header { flex-direction: column; gap: 1rem; align-items: flex-start; } header p { text-align: left; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Photo<em>Graf</em></h1>
+    <p>Galeria de imagens responsiva<br>com efeitos em CSS puro</p>
+  </header>
+
+  <div class="filters">
+    <button class="filter-btn active">Todos</button>
+    <button class="filter-btn">Natureza</button>
+    <button class="filter-btn">Urbano</button>
+    <button class="filter-btn">Retratos</button>
+    <button class="filter-btn">Abstrato</button>
+  </div>
+
+  <div class="gallery">
+
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/g1/500/650" alt="Floresta densa" />
+      <span class="cat-tag">Natureza</span>
+      <div class="caption"><strong>Floresta Atlântica</strong><span>ES, Brasil · 2024</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/g2/500/380" alt="Cidade" />
+      <span class="cat-tag">Urbano</span>
+      <div class="caption"><strong>Centro Histórico</strong><span>Vitória, ES · 2024</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/g3/500/500" alt="Retrato" />
+      <span class="cat-tag">Retrato</span>
+      <div class="caption"><strong>Luz Natural</strong><span>Estúdio · 2024</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/g4/500/320" alt="Mar" />
+      <span class="cat-tag">Natureza</span>
+      <div class="caption"><strong>Praia de Itaparica</strong><span>ES, Brasil · 2024</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/g5/500/600" alt="Abstrato" />
+      <span class="cat-tag">Abstrato</span>
+      <div class="caption"><strong>Geometria</strong><span>Série Formas · 2024</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/g6/500/400" alt="Urbano" />
+      <span class="cat-tag">Urbano</span>
+      <div class="caption"><strong>Arquitetura Moderna</strong><span>São Paulo · 2024</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/g7/500/450" alt="Natureza" />
+      <span class="cat-tag">Natureza</span>
+      <div class="caption"><strong>Cachoeira Secreta</strong><span>MG, Brasil · 2024</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/g8/500/360" alt="Retrato" />
+      <span class="cat-tag">Retrato</span>
+      <div class="caption"><strong>Expressão</strong><span>Série Pessoas · 2024</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/g9/500/520" alt="Abstrato" />
+      <span class="cat-tag">Abstrato</span>
+      <div class="caption"><strong>Cores em Movimento</strong><span>Série Digital · 2024</span></div>
+    </div>
+
+  </div>
+
+</body>
+</html>
